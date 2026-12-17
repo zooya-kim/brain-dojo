@@ -79,9 +79,9 @@
 > 네이버 연동은 Supabase 문서에 예시가 없는 조합이라, 실제 로그인으로 한 번 확인해야 합니다.
 > 로그인 후 "로그인을 마치지 못했어요"가 뜨면 Supabase **Authentication → Logs** 의 오류 문구를 알려 주세요.
 
-## 5. 쓰지 않을 로그인 빼기
+## 5. 로그인 버튼 켜기
 
-준비가 안 된 로그인이 있으면 `src/config/cloud.config.json` 의 `providers` 에서 빼면 버튼이 사라집니다. 예: `["google", "kakao"]`
+`src/config/cloud.config.json` 의 `providers` 에 설정을 마친 로그인만 넣습니다. 비어 있으면 로그인 기능 전체가 숨겨집니다. 예: `["google", "kakao"]`
 
 ## 6. 사이트에 연결
 

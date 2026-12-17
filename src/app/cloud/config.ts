@@ -15,7 +15,8 @@ export const cloudConfig = {
   providers: (raw.providers as LoginProvider[]).filter((p) => ['google', 'kakao', 'naver'].includes(p)),
 };
 
-export const cloudEnabled = Boolean(cloudConfig.url && cloudConfig.key);
+/** 연결 정보와, 설정을 마친 로그인이 하나 이상 있어야 켜진다 (준비 안 된 로그인 버튼을 보이지 않게) */
+export const cloudEnabled = Boolean(cloudConfig.url && cloudConfig.key && cloudConfig.providers.length);
 
 /** Supabase 에 등록할 때의 이름. 네이버는 기본 제공이 아니라 사용자 지정 OAuth 제공자로 등록한다. */
 export const supabaseProviderId = (p: LoginProvider) => (p === 'naver' ? 'custom:naver' : p);
