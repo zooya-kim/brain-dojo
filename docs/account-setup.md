@@ -68,6 +68,7 @@
    - Identifier: `custom:naver`  ← 코드가 이 이름을 씁니다
    - Name: 네이버
    - Client ID / Client Secret: 네이버에서 받은 값
+   - Issuer URL: `https://nid.naver.com` (필수 칸이라 넣어 둠)
    - Authorization URL: `https://nid.naver.com/oauth2.0/authorize`
    - Token URL: `https://nid.naver.com/oauth2.0/token`
    - UserInfo URL: `https://<ref>.supabase.co/functions/v1/naver-userinfo`

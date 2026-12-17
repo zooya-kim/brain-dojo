@@ -1,5 +1,5 @@
 {
   "supabaseUrl": "https://putttfwrupkxwthienes.supabase.co",
   "supabaseKey": "sb_publishable_XUaXgXxXMgsWOh-nI-H8WQ_ynmjN9iS",
-  "providers": ["google", "kakao"]
+  "providers": ["google", "kakao", "naver"]
 }
