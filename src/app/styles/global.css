@@ -314,3 +314,23 @@ a.menu-card:hover b { text-decoration: underline; text-underline-offset: 3px; te
 .trend.down, .trend.flat { color: var(--muted); }
 .stat-rounds { margin-top: 32px; }
 .round-line { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; }
+
+/* ── 계정 ── */
+.topbar .account-link { margin-left: auto; max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.85rem; color: var(--muted); text-decoration: none; padding: 6px 2px; }
+.topbar .account-link:hover { color: var(--text); }
+.topbar .account-link.err { color: var(--danger); }
+.topbar .account-link + .icon-btn { margin-left: 0; }
+.login-list { display: flex; flex-direction: column; gap: 10px; margin: 22px 0; max-width: 360px; }
+.login-btn { min-height: 48px; border-radius: 8px; font: inherit; font-size: 0.95rem; font-weight: 500; cursor: pointer; border: 1px solid transparent; }
+.login-btn:disabled { opacity: 0.6; cursor: default; }
+/* 각 서비스의 로그인 버튼 색 */
+.login-google { background: #fff; color: #1f1f1f; border-color: #dadce0; }
+.login-kakao { background: #fee500; color: rgba(0, 0, 0, 0.85); }
+.login-naver { background: #03c75a; color: #fff; }
+.account-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 0 8px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; }
+.account-card > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.account-card b { font-weight: 500; }
+.sync-state { font-size: 0.8rem; color: var(--muted); }
+.sync-state.synced { color: var(--ok); }
+.sync-state.error { color: var(--danger); }
+.danger-zone { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); }

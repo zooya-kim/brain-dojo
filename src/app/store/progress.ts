@@ -74,6 +74,8 @@ export interface SaveData {
   inProgress: RoundProgress | null;
   practice: PracticeProgress | null;
   practiceLog: PracticeEntry[];
+  /** 마지막으로 바뀐 시각 (기기·계정 사이 병합 때 어느 쪽이 최신인지 판단) */
+  savedAt?: number;
 }
 
 export function defaultSave(): SaveData {

@@ -12,6 +12,8 @@ interface Ctx {
   data: SaveData;
   update: (fn: (d: SaveData) => SaveData) => void;
   flush: () => void;
+  /** 렌더와 상관없이 지금 이 순간의 최신 저장본 (비동기 동기화용) */
+  get: () => SaveData;
   storageOk: boolean;
 }
 
@@ -33,8 +35,9 @@ export function SaveProvider({ children }: { children: ReactNode }) {
   const update = useCallback((fn: (d: SaveData) => SaveData) => {
     setData((d) => {
       const next = fn(d);
-      if (next !== d) dirty.current = true;
-      return next;
+      if (next === d) return d;
+      dirty.current = true;
+      return { ...next, savedAt: Date.now() };
     });
   }, []);
 
@@ -77,7 +80,8 @@ export function SaveProvider({ children }: { children: ReactNode }) {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', data.settings.theme === 'dark' ? '#111214' : '#fbfbfa');
   }, [data.settings.theme]);
 
-  return <SaveCtx.Provider value={{ data, update, flush, storageOk }}>{children}</SaveCtx.Provider>;
+  const get = useCallback(() => latest.current, []);
+  return <SaveCtx.Provider value={{ data, update, flush, get, storageOk }}>{children}</SaveCtx.Provider>;
 }
 
 export function useSave(): Ctx {
