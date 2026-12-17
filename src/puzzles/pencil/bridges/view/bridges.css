@@ -1,0 +1,21 @@
+/* 브릿지: 섬 = 얇은 고리, 다 채우면 속을 칠한다 */
+.bridges-wrap { overflow-x: auto; }
+.bridges-svg {
+  display: block; margin: 0 auto; width: 100%; min-width: 0; height: auto; touch-action: none; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent; cursor: pointer;
+}
+.bridges-svg.ro { cursor: default; touch-action: auto; }
+.bridges-grid { fill: var(--faint); }
+.bridges-island circle { fill: var(--bg); stroke: var(--line-strong); stroke-width: 1; }
+.bridges-island text { fill: var(--text); font-size: 17px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.bridges-island.done circle { fill: var(--text); stroke: var(--text); }
+.bridges-island.done text { fill: var(--bg); }
+.bridges-island.over circle { stroke: var(--danger); stroke-width: 1.5; }
+.bridges-island.over text { fill: var(--danger); }
+.bridges-island.sel circle { stroke: var(--accent); stroke-width: 2.5; }
+.bridges-island.hl circle { stroke: var(--accent); stroke-width: 2; }
+.bridges-island.hl:not(.done) circle { fill: var(--accent-soft); }
+.bridges-bridge line { stroke: var(--text); stroke-width: 2; }
+.bridges-reason line { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.bridges-place line { stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.bridges-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }

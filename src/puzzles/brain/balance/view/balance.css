@@ -1,0 +1,42 @@
+/* 저울·동전: 선으로 그린 저울, 동그란 동전 */
+.balance-stage { border: 1px solid var(--line); border-radius: 6px; padding: 8px 8px 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.balance-svg { width: 100%; max-width: 340px; height: auto; fill: none; stroke: var(--line-strong); stroke-width: 1; }
+.balance-svg circle { fill: var(--bg); stroke: var(--text); }
+.balance-svg-beam { stroke: var(--text); stroke-width: 1.5; transition: all 0.25s ease-out; }
+.balance-svg-stand { stroke: var(--line-strong); }
+.balance-svg g { transition: transform 0.25s ease-out; }
+.balance-svg text { stroke: none; fill: var(--muted); text-anchor: middle; font-size: 11px; font-variant-numeric: tabular-nums; }
+.balance-svg .balance-svg-n { fill: var(--accent); font-size: 12px; }
+.balance-caption { font-size: 0.85rem; color: var(--muted); }
+.balance-caption b { color: var(--accent); font-weight: 500; }
+
+.balance-tabs { display: flex; gap: 16px; border-bottom: 1px solid var(--line); }
+.balance-tab { background: none; border: none; border-bottom: 1px solid transparent; margin-bottom: -1px; padding: 8px 2px; min-height: 40px; color: var(--muted); font: inherit; font-size: 0.9rem; cursor: pointer; }
+.balance-tab.on { color: var(--accent); border-bottom-color: var(--accent); }
+.balance-tab:disabled { opacity: 0.4; cursor: default; }
+
+.balance-coins { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 8px; }
+.balance-coin {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 44px; height: 44px; justify-self: center; border-radius: 50%; border: 1px solid var(--line-strong);
+  background: none; color: var(--text); font: inherit; font-size: 0.95rem; cursor: pointer; padding: 0; line-height: 1.1;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.balance-coin small { font-size: 0.62rem; color: var(--accent); }
+.balance-coin.ref { border-style: dashed; font-size: 0.7rem; color: var(--muted); }
+.balance-coin.left, .balance-coin.right { border-color: var(--accent); color: var(--accent); }
+.balance-coin.right { border-style: double; border-width: 3px; }
+.balance-coin.picked { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.balance-coin.hint { outline: 1px dashed var(--accent); outline-offset: 3px; }
+.balance-coin:disabled { cursor: default; }
+.balance-coin:hover:not(:disabled) { border-color: var(--text); }
+
+.balance-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.balance-answer { display: flex; flex-direction: column; gap: 8px; }
+.balance-answer b { color: var(--accent); font-weight: 500; }
+.balance-dir { display: flex; gap: 8px; }
+.balance-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.balance-history { margin: 0; padding-left: 22px; font-size: 0.88rem; line-height: 1.8; }
+.balance-history li span { margin-right: 6px; }
+.balance-vs { color: var(--faint); }
+.balance-res { color: var(--muted); }

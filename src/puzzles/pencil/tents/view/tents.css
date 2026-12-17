@@ -1,0 +1,38 @@
+/* 텐트: 얇은 칸 선, 나무는 흐린 선 그림, 텐트는 글자색 선 그림, 풀밭은 점 */
+.tn-board { display: flex; flex-direction: column; gap: 12px; }
+.tn-wrap { display: flex; justify-content: center; width: 100%; }
+.tn-frame { display: grid; grid-template-rows: auto auto; }
+.tn-cols { display: grid; padding-bottom: 4px; }
+.tn-rows { display: grid; padding-right: 4px; }
+.tn-clue { display: grid; place-items: center; color: var(--text); line-height: 1; }
+.tn-cols .tn-clue { align-items: end; }
+.tn-rows .tn-clue { justify-items: end; }
+.tn-clue.done { color: var(--faint); }
+.tn-clue.over { color: var(--danger); }
+.tn-clue.hint { color: var(--accent); font-weight: 600; }
+.tn-grid {
+  position: relative; display: grid; touch-action: none; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tn-cell { position: relative; display: grid; place-items: center; }
+.tn-cell.live { cursor: pointer; }
+.tn-cell.live:hover { background: var(--hover); }
+.tn-cell.unit-hl { background: var(--accent-soft); }
+.tn-cell.cell-hl::after {
+  content: ''; position: absolute; inset: 2px; border: 1.5px solid var(--accent); border-radius: 3px; pointer-events: none;
+}
+.tn-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.tn-lines path, .tn-lines rect { fill: none; vector-effect: non-scaling-stroke; }
+.tn-lines .thin { stroke: var(--line); stroke-width: 1px; }
+.tn-lines .outer { stroke: var(--line-strong); stroke-width: 1.5px; }
+.tn-glyph { width: 74%; height: 74%; pointer-events: none; overflow: visible; }
+.tn-glyph * { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.tn-tree * { stroke: var(--muted); stroke-width: 1.3px; }
+.tn-tent * { stroke: var(--text); stroke-width: 1.8px; }
+.tn-tent.bad * { stroke: var(--danger); }
+.tn-tent.ghost * { stroke: var(--accent); stroke-dasharray: 3 2; }
+.tn-grass { width: 16%; aspect-ratio: 1; border-radius: 50%; background: var(--muted); pointer-events: none; }
+.tn-grass.pending { background: var(--faint); }
+.tn-grass.ghost { background: none; border: 1.5px solid var(--accent); width: 22%; }
+.tn-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.tn-meta { font-size: 0.85rem; color: var(--muted); }

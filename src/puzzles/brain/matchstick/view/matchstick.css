@@ -1,0 +1,24 @@
+/* 성냥개비: 개비만 진하게, 나머지는 얇은 선 */
+.ms-stage { padding: 12px 8px; }
+.ms-svg { display: block; max-width: 100%; height: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; }
+.ms-svg.live { cursor: pointer; }
+
+.ms-stick line { stroke: var(--text); stroke-width: 5; stroke-linecap: round; }
+.ms-stick circle { fill: var(--danger); }
+.ms-stick.held line { stroke: var(--accent); }
+.ms-stick.held circle { fill: var(--accent); }
+.ms-stick.hint line { stroke: var(--accent); }
+
+.ms-slot { stroke: var(--faint); stroke-width: 1.5; stroke-dasharray: 4 4; stroke-linecap: round; }
+.ms-slot.origin { stroke: var(--accent); opacity: 0.6; }
+.ms-slot.hint { stroke: var(--accent); stroke-width: 2; }
+.ms-svg.holding .ms-slot:not(.origin) { stroke: var(--muted); }
+
+.ms-dot { fill: var(--faint); }
+.ms-mark-box { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.ms-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ms-bar .num { color: var(--text); }
+.ms-holding { color: var(--accent); }
+.ms-tools { display: flex; gap: 6px; }
+.ms-tools .btn { min-height: 36px; }

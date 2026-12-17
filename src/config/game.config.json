@@ -1,0 +1,26 @@
+{
+  "rounds": {
+    "1": { "name": "라운드 1", "label": "하", "subtitle": "몸풀기" },
+    "2": { "name": "라운드 2", "label": "중", "subtitle": "지금 실력의 한계선" },
+    "3": { "name": "라운드 3", "label": "상", "subtitle": "힌트를 쓰면 풀 수 있는 수준" },
+    "4": { "name": "라운드 4", "label": "최상", "subtitle": "도전" }
+  },
+  "composition": { "sudoku": 2, "nonogram": 2, "pencil": 3, "brain": 6 },
+  "passThreshold": 0.7,
+  "targetMinutes": {
+    "sudoku": [15, 40, 50, 60],
+    "nonogram": [12, 25, 35, 50],
+    "pencil": [6, 12, 20, 30],
+    "brain": [4, 6, 8, 10]
+  },
+  "penalties": {
+    "timeMax": 25,
+    "timeFullAtFactor": 2,
+    "hintLevels": [4, 8, 12],
+    "hintCap": 50,
+    "wrong": 5,
+    "wrongCap": 20
+  },
+  "gradeCutoffs": { "S": 90, "A": 80, "B": 70 },
+  "sudokuVariantChance": 0.5
+}

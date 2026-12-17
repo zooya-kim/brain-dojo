@@ -1,0 +1,41 @@
+/* 카쿠로: 1px 선, 단서 칸은 옅은 바탕 + 대각선, 가로 합은 오른쪽 위 / 세로 합은 왼쪽 아래 */
+.kakuro-board { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.kakuro-scroll { width: 100%; overflow-x: auto; display: flex; justify-content: center; }
+.kakuro-grid {
+  display: grid; flex: none; min-width: 0;
+  border-top: 1px solid var(--line-strong); border-left: 1px solid var(--line-strong);
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+.kakuro-block, .kakuro-cell {
+  position: relative; min-width: 0; min-height: 0;
+  border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
+}
+.kakuro-cell { border-right-color: var(--line); border-bottom-color: var(--line); display: grid; place-items: center; cursor: pointer; }
+.kakuro-block { background: var(--hover); }
+.kakuro-block.clue {
+  background:
+    linear-gradient(to top right, transparent calc(50% - 0.5px), var(--line-strong) 50%, transparent calc(50% + 0.5px)),
+    var(--hover);
+}
+.kakuro-across, .kakuro-down { position: absolute; font-size: clamp(0.58rem, 2.6vw, 0.8rem); line-height: 1; color: var(--text); }
+.kakuro-across { top: 3px; right: 3px; }
+.kakuro-down { bottom: 3px; left: 3px; }
+.kakuro-cell.peer { background: var(--hover); }
+.kakuro-cell.selected { background: var(--accent-soft); }
+.kakuro-cell.hint-area { background: var(--accent-soft); }
+.kakuro-cell.hint-pattern { box-shadow: inset 0 0 0 1px var(--accent); }
+.kakuro-cell.hint-focus { box-shadow: inset 0 0 0 2px var(--accent); background: var(--accent-soft); }
+.kakuro-val { font-size: clamp(1rem, 4.6vw, 1.5rem); line-height: 1; color: var(--accent); }
+.kakuro-cell.same .kakuro-val { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.kakuro-cell.conflict .kakuro-val { color: var(--danger); }
+.kakuro-val.ghost { color: var(--ok); }
+.kakuro-notes {
+  display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; height: 100%; padding: 1px;
+  font-size: clamp(0.42rem, 1.9vw, 0.62rem); line-height: 1; color: var(--muted);
+}
+.kakuro-notes i { font-style: normal; display: grid; place-items: center; }
+.kakuro-notes i.hl { color: var(--accent); font-weight: 600; }
+.kakuro-notes i.elim { color: var(--danger); text-decoration: line-through; }
+.kakuro-help { width: min(100%, 460px); min-height: 2.6em; font-size: 0.8rem; line-height: 1.3; color: var(--muted); }
+.kakuro-tools { display: flex; flex-wrap: wrap; gap: 4px 20px; justify-content: center; width: min(100%, 460px); }
+.kakuro-pad { display: grid; grid-template-columns: repeat(9, 1fr); width: min(100%, 460px); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }

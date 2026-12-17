@@ -1,0 +1,30 @@
+/* 공간 지각: 얇은 선, 면 음영은 --text 의 옅은 투명도 세 단계 */
+.sp-stage { padding: 12px; }
+.sp-net, .sp-iso, .sp-grid { display: block; max-width: 100%; height: auto; }
+
+.sp-cell { fill: none; stroke: var(--line-strong); stroke-width: 1; }
+.sp-cell.mark { stroke: var(--accent); stroke-width: 2; }
+
+.sp-glyph line { stroke: var(--text); stroke-width: 2; stroke-linecap: round; fill: none; }
+.sp-glyph .ring { fill: none; stroke: var(--text); stroke-width: 2; }
+.sp-glyph .dot { fill: var(--text); }
+
+.sp-face-bg { fill: var(--bg); stroke: none; }
+.sp-face { fill: var(--text); stroke: var(--line-strong); stroke-width: 1; stroke-linejoin: round; }
+.sp-face.fz { fill-opacity: 0.04; }
+.sp-face.fx { fill-opacity: 0.13; }
+.sp-face.fy { fill-opacity: 0.24; }
+.sp-floor { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.sp-opt-glyph { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.sp-opt-name { font-size: 0.78rem; color: var(--muted); }
+
+.sp-views { display: flex; flex-wrap: wrap; gap: 16px 24px; justify-content: center; align-items: flex-end; }
+.sp-views figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.sp-views figcaption { font-size: 0.78rem; color: var(--muted); text-align: center; line-height: 1.3; }
+.sp-views small { color: var(--faint); font-size: 0.7rem; }
+.sp-grid rect { stroke: var(--line-strong); stroke-width: 1; }
+.sp-grid rect.on { fill: var(--text); fill-opacity: 0.22; }
+.sp-grid rect.off { fill: none; stroke: var(--line); }
+.sp-ground { stroke: var(--text); stroke-width: 1.5; }
+.sp-legend text { fill: var(--muted); font-size: 11px; }

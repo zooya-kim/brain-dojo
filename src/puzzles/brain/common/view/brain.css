@@ -1,0 +1,30 @@
+/* 두뇌 퍼즐 공통: 얇은 선 위주의 미니멀 스타일 (global.css 토큰 사용) */
+.bp-board { display: flex; flex-direction: column; gap: 16px; }
+.bp-prompt p { margin: 0 0 8px; font-size: 1rem; line-height: 1.7; }
+.bp-prompt p:last-child { margin-bottom: 0; }
+.bp-prompt b { font-weight: 600; }
+.bp-stage { border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: flex; justify-content: center; align-items: center; overflow-x: auto; }
+.bp-stage svg { max-width: 100%; height: auto; }
+
+.bp-answer { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line-strong); padding: 6px 0; max-width: 420px; }
+.bp-answer:focus-within { border-bottom-color: var(--accent); }
+.bp-answer-label { font-size: 0.8rem; color: var(--muted); flex: none; }
+.bp-answer input { flex: 1; min-width: 0; border: none; outline: none; background: none; color: var(--text); font: inherit; font-size: 1.2rem; padding: 4px 0; }
+.bp-answer input::placeholder { color: var(--faint); font-size: 0.95rem; }
+.bp-answer-suffix { color: var(--muted); font-size: 0.9rem; }
+
+.bp-choices { display: grid; gap: 8px; }
+.bp-choice { position: relative; display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: none; color: var(--text); font: inherit; cursor: pointer; }
+.bp-choice:hover:not(:disabled) { border-color: var(--line-strong); }
+.bp-choice.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.bp-choice:disabled { opacity: 0.4; cursor: default; }
+.bp-choice-no { position: absolute; top: 4px; left: 8px; font-size: 0.7rem; color: var(--faint); }
+.bp-choice.on .bp-choice-no { color: var(--accent); }
+.bp-choice-body { display: flex; align-items: center; justify-content: center; }
+.bp-meta { font-size: 0.85rem; color: var(--muted); }
+
+/* 선택 가능한 작은 칩(사람·물건 등) */
+.bp-token { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--text); font: inherit; font-size: 0.9rem; cursor: pointer; }
+.bp-token:hover:not(:disabled) { border-color: var(--line-strong); }
+.bp-token.on { border-color: var(--accent); color: var(--accent); }
+.bp-token:disabled { opacity: 0.4; cursor: default; }

@@ -1,0 +1,11 @@
+/* 암호·글자: 원문 → 암호 예시 표 */
+.cipher-table { border-collapse: collapse; width: 100%; max-width: 480px; table-layout: fixed; }
+.cipher-table th { font-size: 0.78rem; font-weight: 500; color: var(--muted); text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line-strong); }
+.cipher-table th:nth-child(2), .cipher-table td.cipher-arrow { width: 2em; text-align: center; }
+.cipher-table td { padding: 10px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.cipher-word { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.05rem; letter-spacing: 0.08em; overflow-wrap: anywhere; }
+.cipher-table.ko .cipher-word { font-family: inherit; font-size: 1.1rem; letter-spacing: 0.12em; }
+.cipher-arrow { color: var(--faint); }
+.cipher-q td { border-bottom: 1px solid var(--line-strong); }
+.cipher-q .cipher-word:last-child { color: var(--accent); }
+.cipher-unknown { color: var(--accent); }

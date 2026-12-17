@@ -1,0 +1,38 @@
+/* 켄켄: 칸은 1px 선, 케이지 경계는 2px 진한 선, 왼쪽 위에 작은 단서 */
+.kenken-board { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.kenken-grid {
+  display: grid; aspect-ratio: 1; max-width: 460px;
+  border: 2px solid var(--line-strong);
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+.kenken-cell {
+  position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; cursor: pointer;
+  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.kenken-cell.kenken-br { border-right: 2px solid var(--line-strong); }
+.kenken-cell.kenken-bb { border-bottom: 2px solid var(--line-strong); }
+.kenken-cell.kenken-lc { border-right: none; }
+.kenken-cell.kenken-lr { border-bottom: none; }
+.kenken-cell.peer { background: var(--hover); }
+.kenken-cell.selected { background: var(--accent-soft); }
+.kenken-cell.hint-area { background: var(--accent-soft); }
+.kenken-cell.hint-pattern { box-shadow: inset 0 0 0 1px var(--accent); }
+.kenken-cell.hint-focus { box-shadow: inset 0 0 0 2px var(--accent); background: var(--accent-soft); }
+.kenken-clue {
+  position: absolute; top: 2px; left: 3px; font-size: clamp(0.6rem, 2.6vw, 0.78rem); line-height: 1;
+  color: var(--text); white-space: nowrap; pointer-events: none;
+}
+.kenken-val { font-size: clamp(1.15rem, 6vw, 1.7rem); line-height: 1; padding-top: 0.35em; color: var(--accent); }
+.kenken-cell.given .kenken-val { color: var(--text); font-weight: 600; }
+.kenken-cell.same .kenken-val { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.kenken-cell.conflict .kenken-val { color: var(--danger); }
+.kenken-val.ghost { color: var(--ok); }
+.kenken-notes {
+  display: grid; width: 100%; height: 100%; padding: 32% 3px 2px; line-height: 1;
+  font-size: clamp(0.5rem, 2.2vw, 0.66rem); color: var(--muted);
+}
+.kenken-notes i { font-style: normal; display: grid; place-items: center; }
+.kenken-notes i.hl { color: var(--accent); font-weight: 600; }
+.kenken-notes i.elim { color: var(--danger); text-decoration: line-through; }
+.kenken-tools { display: flex; flex-wrap: wrap; gap: 4px 20px; justify-content: center; width: min(100%, 460px); }
+.kenken-pad { display: grid; width: min(100%, 460px); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }

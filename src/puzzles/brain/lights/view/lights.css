@@ -1,0 +1,18 @@
+/* 라이트 아웃: 꺼짐 = 선만, 켜짐 = 포인트 색 */
+.lights-wrap { display: flex; justify-content: center; }
+.lights-grid { display: grid; gap: 6px; width: 100%; }
+.lights-cell {
+  position: relative; aspect-ratio: 1; min-width: 36px; min-height: 36px; padding: 0;
+  border: 1px solid var(--line-strong); border-radius: 6px; background: none; cursor: pointer;
+  transition: background-color 0.12s, border-color 0.12s;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.lights-cell:hover:not(:disabled) { border-color: var(--text); }
+.lights-cell.mid { background: var(--accent-soft); border-color: var(--accent); }
+.lights-cell.on { background: var(--accent); border-color: var(--accent); }
+.lights-cell:disabled { cursor: default; }
+.lights-cell.hint-area { outline: 1px dashed var(--accent); outline-offset: 2px; }
+.lights-cell.hint-focus { outline: 2px solid var(--accent); outline-offset: 3px; }
+.lights-mark { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text); font-size: 0.85rem; }
+.lights-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.lights-over { color: var(--muted); }

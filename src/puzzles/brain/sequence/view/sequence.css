@@ -1,0 +1,16 @@
+/* 수열·규칙 */
+.seq-terms { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.seq-term {
+  min-width: 44px; height: 44px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); border-radius: 6px; font-size: 1.15rem; color: var(--text);
+}
+.seq-term.mark { border-color: var(--accent); color: var(--accent); }
+.seq-term.blank { border-style: dashed; border-color: var(--accent); color: var(--accent); }
+
+.seq-matrix { max-width: 100%; height: auto; color: var(--text); }
+.seq-cell { fill: none; stroke: var(--line); stroke-width: 1; }
+.seq-cell.mark { stroke: var(--accent); stroke-width: 1.5; }
+.seq-cell.blank { stroke: var(--accent); stroke-dasharray: 4 3; }
+.seq-q { fill: var(--accent); font-size: 22px; }
+.seq-art { stroke: currentColor; stroke-width: 1.2; }
+.seq-opt { color: var(--text); display: block; }

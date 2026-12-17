@@ -1,0 +1,8 @@
+/* 확률·수학: 길 그림 */
+.prob-grid line { stroke: var(--line-strong); stroke-width: 1; }
+.prob-grid .prob-pt { fill: var(--text); }
+.prob-grid .prob-pt.accent { fill: var(--accent); }
+.prob-grid .prob-label { fill: var(--text); font-size: 14px; font-weight: 600; }
+.prob-grid .prob-label.accent { fill: var(--accent); }
+.prob-grid .prob-block circle { fill: var(--bg); stroke: var(--danger); stroke-width: 1.5; }
+.prob-grid .prob-block line { stroke: var(--danger); stroke-width: 1.5; }

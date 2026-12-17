@@ -1,0 +1,25 @@
+/* 누리카베: 얇은 칸 선, 바다 = 글자색으로 채움, 점 = 흐린 점, 힌트 = 포인트 색 */
+.nk-board { display: flex; flex-direction: column; gap: 12px; }
+.nk-wrap { display: flex; justify-content: center; width: 100%; overflow-x: auto; }
+.nk-grid {
+  display: grid; border-top: 1px solid var(--line-strong); border-left: 1px solid var(--line-strong);
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.nk-cell {
+  position: relative; display: grid; place-items: center;
+  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  color: var(--text); transition: background-color 0.08s;
+}
+.nk-cell.live { cursor: pointer; }
+.nk-cell.live:hover { background: var(--hover); }
+.nk-cell.sea, .nk-cell.sea:hover { background: var(--text); }
+.nk-cell.sea.pending { background: var(--muted); }
+.nk-cell.clue .num { font-weight: 600; font-variant-numeric: tabular-nums; }
+.nk-dot { width: 18%; aspect-ratio: 1; border-radius: 50%; background: var(--muted); pointer-events: none; }
+.nk-cell.pending .nk-dot { background: var(--faint); }
+.nk-cell.hl-soft:not(.sea) { background: var(--accent-soft); }
+.nk-cell.hl::after {
+  content: ''; position: absolute; inset: 2px; border: 2px solid var(--accent); border-radius: 3px; pointer-events: none;
+}
+.nk-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.nk-meta { font-size: 0.85rem; color: var(--muted); }

@@ -1,0 +1,27 @@
+/* 히토리: 얇은 칸 선, 칠한 칸 = 글자색으로 채움(숫자는 배경색), 동그라미 = 얇은 원, 힌트 = 포인트 색 */
+.ht-board { display: flex; flex-direction: column; gap: 12px; }
+.ht-wrap { display: flex; justify-content: center; width: 100%; overflow-x: auto; }
+.ht-grid {
+  display: grid; border-top: 1px solid var(--line-strong); border-left: 1px solid var(--line-strong);
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.ht-cell {
+  position: relative; display: grid; place-items: center;
+  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  color: var(--text); transition: background-color 0.08s;
+}
+.ht-cell .num { font-variant-numeric: tabular-nums; pointer-events: none; }
+.ht-cell.live { cursor: pointer; }
+.ht-cell.live:hover { background: var(--hover); }
+.ht-cell.shaded, .ht-cell.shaded:hover { background: var(--text); color: var(--bg); }
+.ht-cell.shaded.pending { background: var(--muted); }
+.ht-cell.circled::before {
+  content: ''; position: absolute; inset: 14%; border: 1.5px solid var(--muted); border-radius: 50%; pointer-events: none;
+}
+.ht-cell.circled.pending::before { border-color: var(--faint); }
+.ht-cell.hl-soft:not(.shaded) { background: var(--accent-soft); }
+.ht-cell.hl::after {
+  content: ''; position: absolute; inset: 2px; border: 2px solid var(--accent); border-radius: 3px; pointer-events: none;
+}
+.ht-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ht-meta { font-size: 0.85rem; color: var(--muted); }
