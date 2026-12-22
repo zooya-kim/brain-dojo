@@ -9,11 +9,11 @@ import './balance.css';
 function intro(p: BalancePuzzle): string {
   const ref = p.refs ? `\n진짜임이 확실한 **기준 동전**이 ${p.refs === 1 ? '1개' : `${p.refs}개`} 더 있어요. 저울에 함께 올릴 수 있어요.` : '';
   if (p.fakes === 2) {
-    return `동전 ${p.n}개 중 **2개가 가짜**예요. 두 가짜는 똑같이 진짜보다 무거워요.${ref}\n양팔 저울을 **${p.weighings}번**만 써서 가짜 2개를 모두 찾으세요.`;
+    return `동전 ${p.n}개 중 **2개가 가짜**예요. 두 가짜는 똑같이 진짜보다 무거워요.${ref}\n어떤 결과가 나와도 저울질 **${p.weighings}번** 안에 가짜 2개를 모두 찾을 수 있게 달아 보세요.`;
   }
   const how = p.fake === 'heavy' ? '진짜보다 **무거워요**' : p.fake === 'light' ? '진짜보다 **가벼워요**' : '진짜보다 무거운지 가벼운지 **몰라요**';
   const dir = needsDir(p) ? ' 가짜가 무거운지 가벼운지도 맞혀야 해요.' : p.fake === 'unknown' ? ' 무거운지 가벼운지는 맞히지 않아도 돼요.' : '';
-  return `동전 ${p.n}개 중 1개가 가짜이고, 가짜는 ${how}.${ref}\n양팔 저울을 **${p.weighings}번**만 써서 가짜를 찾으세요.${dir}`;
+  return `동전 ${p.n}개 중 1개가 가짜이고, 가짜는 ${how}.${ref}\n어떤 결과가 나와도 저울질 **${p.weighings}번** 안에 가짜를 찾을 수 있게 달아 보세요.${dir}`;
 }
 
 function Scale({ left, right, tilt, labels }: { left: number; right: number; tilt: Outcome | null; labels: [string, string] }) {
