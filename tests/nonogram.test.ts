@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { PuzzleRecord, Round } from '../src/core/types';
 import { nonogramHints } from '../src/puzzles/nonogram/hints';
 import { isSingle, solveLine, valueOf } from '../src/puzzles/nonogram/logic';
-import { lineDone, nonogramModel, type NonogramState } from '../src/puzzles/nonogram/model';
+import { lineDone, type NonogramMove, nonogramModel, type NonogramState } from '../src/puzzles/nonogram/model';
 import { type Clue, type NonogramPuzzle, parseSolution } from '../src/puzzles/nonogram/types';
 import r1 from '../src/data/nonogram.r1.json';
 import r2 from '../src/data/nonogram.r2.json';
@@ -68,6 +68,22 @@ describe('노노그램 힌트로 끝까지 풀기 (문제 풀 전체)', () => {
     const h = nonogramHints.next(rec, st)!;
     expect(h.kind).toBe('mistake');
     expect(h.level2.mark.cells).toEqual([empty]);
+  });
+
+  it('가정해 보기: 돌아가면 시작할 때의 판, 남기면 지금 판', () => {
+    const rec = POOLS[1][0];
+    const run = (...ms: NonogramMove[]) => ms.reduce((s, m) => nonogramModel.apply(s, m, rec), nonogramModel.init(rec));
+    const before: NonogramMove = { t: 'paint', cells: [0, 1], v: 1 };
+    const start: NonogramMove = { t: 'trial', do: 'start' };
+    const a: NonogramMove[] = [before, start, { t: 'paint', cells: [1, 2], v: -1 }, { t: 'set', items: [[5, 1]] }];
+    const mid = run(...a);
+    expect(mid.cells.slice(0, 6)).toEqual([1, -1, -1, 0, 0, 1]);
+    expect(nonogramModel.apply(mid, start, rec)).toBe(mid);
+    const back = run(...a, { t: 'trial', do: 'revert' });
+    expect(back).toEqual(run(before));
+    const kept = run(...a, { t: 'trial', do: 'keep' });
+    expect(kept).toEqual({ cells: mid.cells });
+    expect(nonogramModel.apply(kept, { t: 'trial', do: 'revert' }, rec)).toBe(kept);
   });
 
   it('완성된 줄은 단서를 흐리게 표시할 수 있다', () => {

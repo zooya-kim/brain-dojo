@@ -27,11 +27,30 @@ export default function NonogramBoard({ rec, state, dispatch, onUndo, canUndo, h
     return () => ro.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (readOnly) return;
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || drag.current) return;
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        onUndo();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [readOnly, onUndo]);
+
+  // 가정해 보기: 시작한 뒤 바뀐 칸
+  const base = readOnly ? undefined : st.base;
+  const tried = base ? st.cells.filter((v, i) => v !== base[i]).length : 0;
+  const trial = (what: 'start' | 'revert' | 'keep') => dispatch({ t: 'trial', do: what } satisfies NonogramMove);
+
   const maxRowClues = Math.max(1, ...p.rows.map((r) => r.length));
   const maxColClues = Math.max(1, ...p.cols.map((c) => c.length));
   // 화면 폭에 맞춘 기본 칸 크기 (확대 1배 기준), 터치를 위해 최소 22px
-  const base = Math.max(22, Math.min(34, Math.floor((fitW - 8) / (w + maxRowClues * 0.62))));
-  const cs = Math.round(base * ZOOMS[zoomIdx]);
+  const fit = Math.max(22, Math.min(34, Math.floor((fitW - 8) / (w + maxRowClues * 0.62))));
+  const cs = Math.round(fit * ZOOMS[zoomIdx]);
 
   const done = useMemo(() => {
     const out = new Set<number>();
@@ -116,6 +135,14 @@ export default function NonogramBoard({ rec, state, dispatch, onUndo, canUndo, h
             <button onClick={() => setZoomIdx((z) => Math.min(ZOOMS.length - 1, z + 1))} disabled={zoomIdx === ZOOMS.length - 1} aria-label="확대">＋</button>
           </div>
           <button className="tool" onClick={onUndo} disabled={!canUndo}>되돌리기</button>
+          {!base && <button className="tool" onClick={() => trial('start')}>가정해 보기</button>}
+        </div>
+      )}
+      {base && (
+        <div className="nng-trial">
+          <span role="status">가정하는 중 · {tried}칸 바뀜</span>
+          <button className="btn small" onClick={() => trial('revert')}>가정 전으로 돌아가기</button>
+          <button className="btn small ghost" onClick={() => trial('keep')}>이대로 남기기</button>
         </div>
       )}
       <div className="nng-wrap" ref={wrapRef}>
@@ -152,19 +179,22 @@ export default function NonogramBoard({ rec, state, dispatch, onUndo, canUndo, h
                 if (hintLines.has(`r${r}`) || hintLines.has(`c${c}`)) cls.push('hint-line');
                 if (hintCells.has(i)) cls.push('hint-cell');
                 if (pending.has(i)) cls.push('pending');
+                const isTrial = !!base && v !== 0 && v !== base[i];
+                if (isTrial) cls.push('trial');
                 const ghost = hintPlace.get(i);
                 return (
                   <div
                     key={i}
                     data-i={i}
                     className={cls.join(' ')}
-                    style={v > 0 ? { background: fillColor(v) } : undefined}
+                    style={v > 0 ? { background: isTrial && !color ? 'var(--accent)' : fillColor(v) } : undefined}
                     onPointerDown={onDown}
                     onPointerMove={onMove}
                     onPointerUp={onUp}
                     onPointerCancel={onUp}
                   >
                     {v === -1 && !readOnly ? <span className="x">✕</span> : null}
+                    {isTrial && color && v > 0 ? <span className="trial-dot" /> : null}
                     {v === 0 && ghost !== undefined ? (
                       <span className="ghost" style={ghost > 0 ? { background: fillColor(ghost) } : undefined}>{ghost < 0 ? '✕' : ''}</span>
                     ) : null}

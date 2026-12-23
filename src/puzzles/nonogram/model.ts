@@ -4,22 +4,31 @@ import { cluesOf, type NonogramPuzzle, type NonogramSolution, parseSolution } fr
 /** 칸: 0 = 미정, -1 = X(빈칸 표시), 1..k = 색 */
 export interface NonogramState {
   cells: number[];
+  /** '가정해 보기' 중이면 시작할 때의 판. 돌아가기를 누르면 이 판으로 되돌린다 */
+  base?: number[];
 }
 
 /** 한 번의 칠하기(드래그 한 번)가 한 수 */
 export type NonogramMove =
   | { t: 'paint'; cells: number[]; v: number }
-  | { t: 'set'; items: [number, number][] };
+  | { t: 'set'; items: [number, number][] }
+  /** 가정 시작 / 시작한 때로 돌아가기 / 칠한 칸을 남기고 끝내기 */
+  | { t: 'trial'; do: 'start' | 'revert' | 'keep' };
 
 export type NonogramRecord = PuzzleRecord<NonogramPuzzle, NonogramSolution>;
 
 export const nonogramModel: PlayModel<NonogramPuzzle, NonogramSolution, NonogramState, NonogramMove> = {
   init: (rec) => ({ cells: new Array(rec.puzzle.width * rec.puzzle.height).fill(0) }),
   apply(state, move) {
+    if (move.t === 'trial') {
+      if (move.do === 'start') return state.base ? state : { cells: state.cells, base: state.cells };
+      if (!state.base) return state;
+      return { cells: move.do === 'revert' ? state.base : state.cells };
+    }
     const cells = state.cells.slice();
     if (move.t === 'paint') for (const i of move.cells) cells[i] = move.v;
     else for (const [i, v] of move.items) cells[i] = v;
-    return { cells };
+    return state.base ? { cells, base: state.base } : { cells };
   },
   check(rec, state) {
     const sol = parseSolution(rec.solution);
